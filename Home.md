@@ -34,6 +34,20 @@ services:
       - /path/to/movies:/movies
     restart: unless-stopped
 ```
+## Create volume directories
+```
+mkdir -p plex/tvseries
+mkdir -p plex/movies
+mkdir -p plex/library
+```
+Update docker-compose.yml to match the directories.
+
+## Fire up docker compose
+```
+cd /home/compose
+sudo docker compose up -d
+```
+
 ## References:
 * https://www.youtube.com/watch?v=vnawU44vWfU&ab_channel=FourthRiverJoint
 * https://rsync.samba.org/
