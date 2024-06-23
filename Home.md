@@ -48,6 +48,8 @@ cd /home/compose
 sudo docker compose up -d
 ```
 
+In the web browser, enter http://10.0.0.121:32400/
+
 ## References:
 * https://www.youtube.com/watch?v=vnawU44vWfU&ab_channel=FourthRiverJoint
 * https://rsync.samba.org/
