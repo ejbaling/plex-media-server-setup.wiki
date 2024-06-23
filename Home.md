@@ -12,7 +12,28 @@ OS: ubuntu-24.04
 ### Update Docker Compose
 * `sudo apt-get update`
 * `sudo apt-get install docker-compose-plugin`
-
+## Create docker-compose.yml file
+* From you home directory, execute `mkdir compose` and create the file `touch docker-compose.yml`
+* Copy the plex docker-compose configuration from https://hub.docker.com/r/linuxserver/plex
+```
+---
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    container_name: plex
+    network_mode: host
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - VERSION=docker
+      - PLEX_CLAIM= #optional
+    volumes:
+      - /path/to/library:/config
+      - /path/to/tvseries:/tv
+      - /path/to/movies:/movies
+    restart: unless-stopped
+```
 ## References:
 * https://www.youtube.com/watch?v=vnawU44vWfU&ab_channel=FourthRiverJoint
 * https://rsync.samba.org/
