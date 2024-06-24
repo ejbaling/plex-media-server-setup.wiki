@@ -53,3 +53,4 @@ In the web browser, enter http://10.0.0.121:32400/
 ## References:
 * https://www.youtube.com/watch?v=vnawU44vWfU&ab_channel=FourthRiverJoint
 * https://rsync.samba.org/
+* https://www.reddit.com/r/PleX/comments/8tmleu/plex_cant_find_itself_cant_find_servers_docker/
