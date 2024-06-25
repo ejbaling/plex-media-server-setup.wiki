@@ -47,6 +47,10 @@ Update docker-compose.yml to match the directories.
 ```
 cd </home/user>
 sudo docker compose up -d
+```
+
+From your machine where you are remote accessing your ubuntu proxmox virtual machine
+```
 ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
 ```
 
