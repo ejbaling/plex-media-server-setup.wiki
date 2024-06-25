@@ -45,7 +45,7 @@ Update docker-compose.yml to match the directories.
 
 ## Fire up docker compose
 ```
-cd /home/compose
+cd </home/user>
 sudo docker compose up -d
 ```
 
