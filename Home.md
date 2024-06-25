@@ -13,13 +13,14 @@ OS: ubuntu-24.04
 * `sudo apt-get update`
 * `sudo apt-get install docker-compose-plugin`
 ## Create docker-compose.yml file
-* From you home directory, execute `mkdir compose` and create the file `touch docker-compose.yml`
-* Copy the plex docker-compose configuration from https://hub.docker.com/r/linuxserver/plex
+* In </home/user> directory, create the file `touch docker-compose.yml`
+* Change file permission `chmod 777 docker-compose.yml`
+* Copy the following to the docker-compose.yml file
 ```
 ---
 services:
   plex:
-    image: lscr.io/linuxserver/plex:latest
+    image: plexinc/pms-docker
     container_name: plex
     network_mode: host
     environment:
@@ -27,18 +28,18 @@ services:
       - PGID=1000
       - TZ=Etc/UTC
       - VERSION=docker
-      - PLEX_CLAIM= #optional
+      - PLEX_CLAIM="<your-claim-code>"
     volumes:
-      - /path/to/library:/config
-      - /path/to/tvseries:/tv
-      - /path/to/movies:/movies
+      - </home/user/plex/database>:/config
+      - </home/user/plex/transcode/temp>:/transcode
+      - </home/user/plex/media>:/data
     restart: unless-stopped
 ```
 ## Create volume directories
 ```
-mkdir -p plex/tvseries
-mkdir -p plex/movies
-mkdir -p plex/library
+mkdir -p </home/user/plex/database>
+mkdir -p </home/user/plex/transcode/temp>
+mkdir -p </home/user/plex/media>
 ```
 Update docker-compose.yml to match the directories.
 
