@@ -47,6 +47,7 @@ Update docker-compose.yml to match the directories.
 ```
 cd </home/user>
 sudo docker compose up -d
+ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
 ```
 
 In the web browser, enter http://10.0.0.121:32400/
