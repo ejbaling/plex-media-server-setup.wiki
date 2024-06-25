@@ -50,10 +50,8 @@ sudo docker compose up -d
 ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
 ```
 
-In the web browser, enter http://10.0.0.121:32400/
+In the web browser, enter http://localhost:32400/web
 
 ## References:
 * https://github.com/plexinc/pms-docker
-* https://www.youtube.com/watch?v=vnawU44vWfU&ab_channel=FourthRiverJoint
 * https://rsync.samba.org/
-* https://www.reddit.com/r/PleX/comments/8tmleu/plex_cant_find_itself_cant_find_servers_docker/
