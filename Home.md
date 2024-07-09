@@ -43,8 +43,21 @@ mkdir -p </home/user/plex/media>
 ```
 Update docker-compose.yml to match the directories.
 
+## Fire up docker compose
+```
+cd </home/user>
+sudo docker compose up -d
+```
+
+From your machine where you are remote accessing your ubuntu proxmox virtual machine
+```
+ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
+```
+
+In the web browser, enter http://localhost:32400/web
+
 ## Mount a SMB Share
-You can map these directories to a network drive or NAS.
+Map plex directories to a network drive or NAS.
 
 Add to [global] section of /etc/samba/smb.conf
 ```
@@ -57,12 +70,6 @@ mount -t cifs //<server-ip>/<share-path> /<mount-point> -o vers=1.0,user=<userna
 Example: mount -t cifs //10.0.0.5/family /home/emmanuel/plex/family -o vers=1.0,user=emmanuel
 ```
 To check the mount
-```
-
-## Fire up docker compose
-```
-cd </home/user>
-sudo docker compose up -d
 ```
 mount -t cifs
 ```
@@ -88,13 +95,6 @@ Issue this command to check
 mount -a
 ```
 Restart the server.
-
-From your machine where you are remote accessing your ubuntu proxmox virtual machine
-```
-ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
-```
-
-In the web browser, enter http://localhost:32400/web
 
 ## References:
 * https://github.com/plexinc/pms-docker
