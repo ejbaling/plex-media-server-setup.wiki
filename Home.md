@@ -43,18 +43,56 @@ mkdir -p </home/user/plex/media>
 ```
 Update docker-compose.yml to match the directories.
 
-Refer to https://github.com/ejbaling/proxmox-install-guide-and-maintenance on how to map these directories to a network drive or NAS.
+## Mount a SMB Share
+You can map these directories to a network drive or NAS.
+
+Add to [global] section of /etc/samba/smb.conf
+```
+client min protocol = CORE
+client max protocol = SMB3
+```
+```
+mkdir /mnt/smb-share
+mount -t cifs //<server-ip>/<share-path> /<mount-point> -o vers=1.0,user=<username>
+Example: mount -t cifs //10.0.0.5/backup /smb-share -o vers=1.0,user=emmanuel
+```
+To check the mount
+```
 
 ## Fire up docker compose
 ```
 cd </home/user>
 sudo docker compose up -d
 ```
+mount -t cifs
+```
+Add samba user credentials.
+```
+nano /etc/samba/.smbcreds
+```
 
 From your machine where you are remote accessing your ubuntu proxmox virtual machine
 ```
 ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
 ```
+Set username and password.
+```
+username=smb-username
+password=smb-password
+```
+Save file and make it readable by root only.
+```
+chmod 400 /etc/samba/.smbcred
+```
+Auto-mount on boot by adding the following to /etc/fstab
+```
+//10.0.0.5/proxmox-backup /mnt/smb-share cifs credentials=/etc/samba/.smbcred,vers=1.0 0 0
+```
+Issue this command to check
+```
+mount -a
+``
+Restart the server.
 
 In the web browser, enter http://localhost:32400/web
 
