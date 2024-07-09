@@ -43,6 +43,8 @@ mkdir -p </home/user/plex/media>
 ```
 Update docker-compose.yml to match the directories.
 
+Refer to https://github.com/ejbaling/proxmox-install-guide-and-maintenance on how to map these directories to a network drive or NAS.
+
 ## Fire up docker compose
 ```
 cd </home/user>
