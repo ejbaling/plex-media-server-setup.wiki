@@ -33,6 +33,7 @@ services:
       - </home/user/plex/database>:/config
       - </home/user/plex/transcode/temp>:/transcode
       - </home/user/plex/media>:/data
+      - </home/user/plex/family:/family
     restart: unless-stopped
 ```
 ## Create volume directories
@@ -40,6 +41,7 @@ services:
 mkdir -p </home/user/plex/database>
 mkdir -p </home/user/plex/transcode/temp>
 mkdir -p </home/user/plex/media>
+mkdir -p </home/user/plex/family>
 ```
 Update docker-compose.yml to match the directories.
 
@@ -48,7 +50,6 @@ Update docker-compose.yml to match the directories.
 cd </home/user>
 sudo docker compose up -d
 ```
-
 From your machine where you are remote accessing your ubuntu proxmox virtual machine
 ```
 ssh username@ip_of_server -L 32400:ip_of_server:32400 -N
