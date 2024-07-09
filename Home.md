@@ -86,7 +86,7 @@ Auto-mount on boot by adding the following to /etc/fstab
 Issue this command to check
 ```
 mount -a
-``
+```
 Restart the server.
 
 From your machine where you are remote accessing your ubuntu proxmox virtual machine
