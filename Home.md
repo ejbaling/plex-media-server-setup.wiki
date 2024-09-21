@@ -97,6 +97,8 @@ mount -a
 ```
 Restart the server.
 
+Access plex - http://10.0.0.121:32400
+
 ## References:
 * https://github.com/plexinc/pms-docker
 * https://rsync.samba.org/
